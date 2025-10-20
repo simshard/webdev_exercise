@@ -17,8 +17,8 @@ Please implement the following features:
 6. A report to show the number of contacts in each area
 7. Unit test(s)
 
-Please write your Frontend using **Angular 15 or higher**, and 
-Backend JSON API - using **PHP 8.1 or higher**
+Please write your Frontend using **Angular 17 or higher**, and 
+Backend JSON API - using **PHP 8.3 or higher**
 
 To submit your completed exercise, upload your completed code, along with setup instructions,
 to a public git repository and send the url back to us.

@@ -18,7 +18,7 @@ Please build a web application implementing the following features:
 7. Unit test(s)
 
 Please write your Frontend using **Angular 17 or higher**, and 
-Backend JSON API - using **Laravel 11 or higher**
+Backend - using **Laravel 11 or higher**
 
 To submit your completed exercise, upload your completed code, along with setup instructions,
 to a public git repository and send the url back to us.

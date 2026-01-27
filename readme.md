@@ -7,7 +7,7 @@ Included are a JSON file and an SQL file containing a number of contact records,
 (contact data is randomly generated, any similarity with real people is coincidental)
 you should use the data for the exercise, it is okay to edit the structure as needed.
 
-Please implement the following features:
+Please build a web application implementing the following features:
 
 1. Display the contacts
 2. Implement sorting & filtering

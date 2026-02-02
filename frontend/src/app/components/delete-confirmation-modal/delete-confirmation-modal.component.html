@@ -1,0 +1,27 @@
+<!-- Modal Overlay -->
+<div *ngIf="isOpen" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;">
+  <!-- Modal Box -->
+  <div style="background-color: white; border-radius: 8px; padding: 40px; max-width: 400px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); font-family: Arial, Helvetica, sans-serif;">
+    <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 16px; color: #1f2937;">Confirm Delete</h2>
+
+    <p style="font-size: 16px; color: #4b5563; margin-bottom: 30px;">
+      Are you sure you want to delete <strong>{{ itemName }}</strong>? This action cannot be undone.
+    </p>
+
+    <!-- Buttons -->
+    <div style="display: flex; gap: 12px; justify-content: flex-end;">
+      <button
+        (click)="onCancel()"
+        style="padding: 10px 24px; background-color: #9ca3af; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; font-family: Arial, Helvetica, sans-serif;"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="onConfirm()"
+        style="padding: 10px 24px; background-color: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; font-family: Arial, Helvetica, sans-serif;"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+</div>

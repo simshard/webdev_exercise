@@ -17,7 +17,7 @@ h1 {
 .controls input,
 .controls select {
   padding: 8px;
-  border: 1px solid #ddd;
+  border: 1px solid #312828;
   border-radius: 4px;
 }
 
@@ -106,4 +106,10 @@ tr:hover {
 .pagination button:disabled {
   background-color: #ccc;
   cursor: not-allowed;
+}
+
+@media (max-width: 767px) {
+  input, select, button {
+    font-size: 16px !important;
+  }
 }

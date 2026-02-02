@@ -4,11 +4,12 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ContactService, Contact, PaginatedResponse } from '../../services/contact';
 import { CompanyService, Company } from '../../services/company';
+import { DeleteConfirmationModalComponent } from '../delete-confirmation-modal/delete-confirmation-modal.component';
 
 @Component({
   selector: 'app-contact-list',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, DeleteConfirmationModalComponent],
   templateUrl: './contact-list.html',
   styleUrls: ['./contact-list.css']
 })
@@ -23,6 +24,9 @@ export class ContactListComponent implements OnInit {
   selectedCompanyId: number | null = null;
   loading = false;
   errorMessage = '';
+  showDeleteModal = false;
+  deleteContactId: number | null = null;
+  deleteContactName = '';
 
   constructor(
     private contactService: ContactService,
@@ -92,17 +96,34 @@ export class ContactListComponent implements OnInit {
   }
 
   onDelete(id: number): void {
-    if (confirm('Are you sure you want to delete this contact?')) {
-      this.contactService.deleteContact(id).subscribe({
+    const contact = this.contacts.find(c => c.id === id);
+    if (contact) {
+      this.deleteContactId = id;
+      this.deleteContactName = `${contact.firstname} ${contact.lastname}`;
+      this.showDeleteModal = true;
+    }
+  }
+
+  onConfirmDelete(): void {
+    if (this.deleteContactId) {
+      this.contactService.deleteContact(this.deleteContactId).subscribe({
         next: () => {
+          this.showDeleteModal = false;
+          this.deleteContactId = null;
           this.loadContacts();
         },
         error: (err) => {
           console.error('Error deleting contact:', err);
           this.errorMessage = 'Failed to delete contact';
+          this.showDeleteModal = false;
         }
       });
     }
+  }
+
+  onCancelDelete(): void {
+    this.showDeleteModal = false;
+    this.deleteContactId = null;
   }
 
   previousPage(): void {

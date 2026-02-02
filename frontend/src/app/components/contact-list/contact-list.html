@@ -1,67 +1,124 @@
-<div class="container">
-  <h1>Contacts</h1>
+<div class="min-h-screen bg-gray-50" style="padding: 20px; font-family: Arial, Helvetica, sans-serif;">
+  <h1 class="text-4xl font-bold" style="margin-bottom: 30px; font-size: clamp(24px, 5vw, 36px); font-family: Arial, Helvetica, sans-serif;">Contacts</h1>
 
-  <div class="controls">
-    <input
-      type="text"
-      placeholder="Search contacts..."
-      [(ngModel)]="searchTerm"
-      (keyup.enter)="onSearch()">
-
-    <select [(ngModel)]="selectedCompanyId" (change)="onFilterByCompany()">
-      <option [value]="null">All Companies</option>
-      <option *ngFor="let company of companies" [value]="company.id">
-        {{ company.name }}
-      </option>
-    </select>
-
-    <a routerLink="/contacts/new" class="btn btn-primary">New Contact</a>
+  <!-- Search and Filter Bar -->
+  <div style="margin-bottom: 30px; padding: 20px; background-color: white; border: 2px solid #ccc; border-radius: 8px; font-family: Arial, Helvetica, sans-serif;">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+      <input
+        type="text"
+        placeholder="Search contacts..."
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="onSearch()"
+        style="flex: 1; min-width: 150px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: Arial, Helvetica, sans-serif; font-size: 14px;"
+      />
+      <button
+        (click)="onSearch()"
+        style="padding: 10px 16px; background-color: #2563eb; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-family: Arial, Helvetica, sans-serif; font-size: 14px; white-space: nowrap;"
+      >
+        Search
+      </button>
+      <select
+        [(ngModel)]="selectedCompanyId"
+        (change)="onFilterByCompany()"
+        style="flex: 1; min-width: 150px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: Arial, Helvetica, sans-serif; font-size: 14px;"
+      >
+        <option [value]="null">All Companies</option>
+        <option *ngFor="let company of companies" [value]="company.id">
+          {{ company.name }}
+        </option>
+      </select>
+      <a routerLink="/contacts/new" style="padding: 10px 16px; background-color: #16a34a; color: white; border-radius: 4px; text-decoration: none; font-weight: bold; display: inline-block; font-family: Arial, Helvetica, sans-serif; font-size: 14px; white-space: nowrap;">
+        + New
+      </a>
+    </div>
   </div>
 
-  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
-
-  <div *ngIf="loading" class="loading">Loading...</div>
-
-  <table *ngIf="!loading && contacts.length > 0">
-    <thead>
-      <tr>
-        <th (click)="onSort('firstname')">
-          First Name
-          <span *ngIf="sortBy === 'firstname'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
-        </th>
-        <th (click)="onSort('lastname')">
-          Last Name
-          <span *ngIf="sortBy === 'lastname'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
-        </th>
-        <th (click)="onSort('email')">
-          Email
-          <span *ngIf="sortBy === 'email'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
-        </th>
-        <th>Company</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let contact of contacts">
-        <td>{{ contact.firstname }}</td>
-        <td>{{ contact.lastname }}</td>
-        <td>{{ contact.email }}</td>
-        <td>{{ getCompanyName(contact.company_id) }}</td>
-        <td>
-          <a [routerLink]="['/contacts', contact.id,'edit']" class="btn btn-sm btn-edit">Edit</a>
-          <button (click)="onDelete(contact.id)" class="btn btn-sm btn-delete">Delete</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div *ngIf="!loading && contacts.length === 0" class="no-results">
-    No contacts found
+  <!-- Contacts Table - Desktop View -->
+  <div style="display: none;" class="desktop-only">
+    <div style="margin: 30px 0; padding: 20px; background-color: white; border: 2px solid #ccc; border-radius: 8px;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <thead style="background-color: #4b5563; color: rgb(54, 52, 52);">
+          <tr>
+            <th style="padding: 12px; text-align: left; border: 1px solid #ccc; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">First Name</th>
+            <th style="padding: 12px; text-align: left; border: 1px solid #ccc; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">Last Name</th>
+            <th style="padding: 12px; text-align: left; border: 1px solid #ccc; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">Email</th>
+            <th style="padding: 12px; text-align: left; border: 1px solid #ccc; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">Company</th>
+            <th style="padding: 12px; text-align: right; border: 1px solid #ccc; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let contact of contacts" style="background-color: white; border-bottom: 1px solid #ccc;">
+            <td style="padding: 12px; border: 1px solid #ccc; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">{{ contact.firstname }}</td>
+            <td style="padding: 12px; border: 1px solid #ccc; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">{{ contact.lastname }}</td>
+            <td style="padding: 12px; border: 1px solid #ccc; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">{{ contact.email }}</td>
+            <td style="padding: 12px; border: 1px solid #ccc; font-family: Arial, Helvetica, sans-serif; font-size: 14px;">{{ getCompanyName(contact.company_id) }}</td>
+            <td style="padding: 12px; border: 1px solid #ccc; text-align: right; font-family: Arial, Helvetica, sans-serif;">
+              <a [routerLink]="['/contacts', contact.id, 'edit']" style="color: white; text-decoration: none; margin-right: 6px; background-color: #0066cc; padding: 6px 10px; border-radius: 4px; display: inline-block; font-size: 12px; font-family: Arial, Helvetica, sans-serif; font-weight: 500;">Edit</a>
+              <button (click)="onDelete(contact.id)" style="background-color: #cc0000; color: white; border: none; cursor: pointer; padding: 6px 10px; border-radius: 4px; font-size: 12px; font-family: Arial, Helvetica, sans-serif; font-weight: 500;">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
-  <div class="pagination" *ngIf="!loading && contacts.length > 0">
-    <button (click)="previousPage()" [disabled]="currentPage === 1">Previous</button>
-    <span>Page {{ currentPage }} of {{ totalPages }}</span>
-    <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+  <!-- Contacts Cards - Mobile View -->
+  <div style="display: block;" class="mobile-only">
+    <div *ngFor="let contact of contacts" style="margin-bottom: 16px; padding: 16px; background-color: white; border: 2px solid #ccc; border-radius: 8px; font-family: Arial, Helvetica, sans-serif;">
+      <div style="margin-bottom: 8px;">
+        <strong style="font-size: 16px;">{{ contact.firstname }} {{ contact.lastname }}</strong>
+      </div>
+      <div style="margin-bottom: 8px; font-size: 14px; color: #4b5563;">
+        <strong>Email:</strong> {{ contact.email }}
+      </div>
+      <div style="margin-bottom: 12px; font-size: 14px; color: #4b5563;">
+        <strong>Company:</strong> {{ getCompanyName(contact.company_id) }}
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <a [routerLink]="['/contacts', contact.id, 'edit']" style="flex: 1; color: white; text-decoration: none; background-color: #0066cc; padding: 8px; border-radius: 4px; text-align: center; font-size: 14px; font-family: Arial, Helvetica, sans-serif; font-weight: 500;">Edit</a>
+        <button (click)="onDelete(contact.id)" style="flex: 1; background-color: #cc0000; color: white; border: none; cursor: pointer; padding: 8px; border-radius: 4px; font-size: 14px; font-family: Arial, Helvetica, sans-serif; font-weight: 500;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div style="margin-top: 30px; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap;">
+    <button (click)="previousPage()" [disabled]="currentPage === 1" style="padding: 10px 16px; background-color: #9ca3af; color: white; border: none; border-radius: 4px; cursor: pointer; font-family: Arial, Helvetica, sans-serif; font-weight: 500; font-size: 14px;" [style.opacity]="currentPage === 1 ? '0.5' : '1'">
+      Previous
+    </button>
+    <span style="color: #374151; font-weight: bold; font-size: 14px; font-family: Arial, Helvetica, sans-serif;">
+      Page {{ currentPage }} of {{ totalPages }}
+    </span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages" style="padding: 10px 16px; background-color: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer; font-family: Arial, Helvetica, sans-serif; font-weight: 500; font-size: 14px;" [style.opacity]="currentPage === totalPages ? '0.5' : '1'">
+      Next
+    </button>
   </div>
 </div>
+
+<!-- Delete Confirmation Modal -->
+<app-delete-confirmation-modal
+  [isOpen]="showDeleteModal"
+  [itemName]="deleteContactName"
+  (confirm)="onConfirmDelete()"
+  (cancel)="onCancelDelete()"
+></app-delete-confirmation-modal>
+
+<style>
+  @media (min-width: 768px) {
+    .desktop-only {
+      display: block !important;
+    }
+    .mobile-only {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .desktop-only {
+      display: none !important;
+    }
+    .mobile-only {
+      display: block !important;
+    }
+  }
+</style>

@@ -7,26 +7,32 @@ use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
-    public function index()
-    {
-        $contacts = Contact::paginate(15);
-        return response()->json($contacts);
+    public function index(Request $request)
+{
+    $query = Contact::query();
+
+    // Apply search filter
+    if ($request->has('search') && $request->search) {
+        $search = $request->search;
+        $query->where('firstname', 'like', "%{$search}%")
+              ->orWhere('lastname', 'like', "%{$search}%")
+              ->orWhere('email', 'like', "%{$search}%");
     }
 
-    public function store(Request $request)
-    {
-             \Log::info('Store request received', $request->all());
-        $validated = $request->validate([
-            'firstname' => 'required|string|max:45',
-            'lastname' => 'required|string|max:45',
-            'email' => 'required|email|max:90|unique:contacts,email',
-            'company_id' => 'required|integer|exists:companies,id',
-        ]);
-            \Log::info('Validation passed', $validated);
-
-        $contact = Contact::create($validated);
-        return response()->json($contact, 201);
+    // Apply company filter
+    if ($request->has('company_id') && $request->company_id) {
+        $query->where('company_id', $request->company_id);
     }
+
+    // Apply sorting
+    $sort = $request->get('sort', 'firstname');
+    $direction = $request->get('direction', 'asc');
+    $query->orderBy($sort, $direction);
+
+    // Paginate results
+    $contacts = $query->paginate(15);
+    return response()->json($contacts);
+}
 
     public function show(Contact $contact)
     {
@@ -45,6 +51,19 @@ class ContactController extends Controller
         $contact->update($validated);
         return response()->json($contact);
     }
+
+    public function store(Request $request)
+{
+    $validated = $request->validate([
+        'firstname' => 'required|string|max:45',
+        'lastname' => 'required|string|max:45',
+        'email' => 'required|email|max:90|unique:contacts,email',
+        'company_id' => 'required|integer|exists:companies,id',
+    ]);
+
+    $contact = Contact::create($validated);
+    return response()->json($contact, 201);
+}
 
     public function destroy(Contact $contact)
     {

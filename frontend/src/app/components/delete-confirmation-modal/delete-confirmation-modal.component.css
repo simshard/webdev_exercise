@@ -1,0 +1,4 @@
+/* Modal styles */
+:host {
+  display: block;
+}

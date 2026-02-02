@@ -144,4 +144,12 @@ export class ContactListComponent implements OnInit {
     const company = this.companies.find(c => c.id === companyId);
     return company ? company.name : 'Unknown';
   }
+
+  onClearSearch(): void {
+  this.searchTerm = '';
+  this.selectedCompanyId = null;
+  this.currentPage = 1;
+  this.loadContacts();
+}
+
 }

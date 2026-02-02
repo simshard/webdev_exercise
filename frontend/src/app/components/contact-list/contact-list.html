@@ -1,0 +1,67 @@
+<div class="container">
+  <h1>Contacts</h1>
+
+  <div class="controls">
+    <input
+      type="text"
+      placeholder="Search contacts..."
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="onSearch()">
+
+    <select [(ngModel)]="selectedCompanyId" (change)="onFilterByCompany()">
+      <option [value]="null">All Companies</option>
+      <option *ngFor="let company of companies" [value]="company.id">
+        {{ company.name }}
+      </option>
+    </select>
+
+    <a routerLink="/contacts/new" class="btn btn-primary">New Contact</a>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+
+  <table *ngIf="!loading && contacts.length > 0">
+    <thead>
+      <tr>
+        <th (click)="onSort('firstname')">
+          First Name
+          <span *ngIf="sortBy === 'firstname'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+        </th>
+        <th (click)="onSort('lastname')">
+          Last Name
+          <span *ngIf="sortBy === 'lastname'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+        </th>
+        <th (click)="onSort('email')">
+          Email
+          <span *ngIf="sortBy === 'email'">{{ sortDirection === 'asc' ? '▲' : '▼' }}</span>
+        </th>
+        <th>Company</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let contact of contacts">
+        <td>{{ contact.firstname }}</td>
+        <td>{{ contact.lastname }}</td>
+        <td>{{ contact.email }}</td>
+        <td>{{ getCompanyName(contact.company_id) }}</td>
+        <td>
+          <a [routerLink]="['/contacts', contact.id,'edit']" class="btn btn-sm btn-edit">Edit</a>
+          <button (click)="onDelete(contact.id)" class="btn btn-sm btn-delete">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && contacts.length === 0" class="no-results">
+    No contacts found
+  </div>
+
+  <div class="pagination" *ngIf="!loading && contacts.length > 0">
+    <button (click)="previousPage()" [disabled]="currentPage === 1">Previous</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+  </div>
+</div>

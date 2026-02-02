@@ -1,0 +1,67 @@
+input, select {
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+input.border-rose-500, select.border-rose-500 {
+  border-color: rgb(244, 63, 94);
+  background-color: rgba(244, 63, 94, 0.05);
+}
+
+input.border-rose-500:focus, select.border-rose-500:focus {
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.1);
+}
+
+button[type="submit"]:disabled {
+  cursor: not-allowed;
+}
+
+button[type="submit"]:not(:disabled) {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button[type="submit"]:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+button[type="button"] {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button[type="button"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+label {
+  color: rgb(38, 38, 38);
+  font-weight: 500;
+}
+
+.text-rose-600 {
+  color: rgb(220, 38, 38);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+form {
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
